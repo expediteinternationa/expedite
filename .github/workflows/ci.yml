@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # Proves the Docker image builds and serves the site. Nothing is pushed anywhere.
+      - name: Build Docker image
+        run: docker build -t expedite-web .
+
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name web -p 8080:8080 expedite-web
+          sleep 3
+          curl -fsS http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/ | grep -q "Expedite International India"
+          curl -fsS http://localhost:8080/privacy/ | grep -q "Privacy Policy"
+          curl -fsS http://localhost:8080/terms/ | grep -q "Terms of Use"
+          curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/does-not-exist | grep -q 404
