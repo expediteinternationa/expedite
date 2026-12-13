@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { mailtoLink, site, whatsappLink } from "@/content/site";
 
 export default function Footer() {
@@ -7,9 +8,11 @@ export default function Footer() {
       <div className="wrap">
         <div className="fgrid">
           <div>
-            <div className="logo">
+            <Logo />
+
+            {/* <div className="logo">
               Expedite <b>International India</b>
-            </div>
+            </div> */}
             <p>
               Websites, mobile apps and software for your business, plus
               training for newcomers.

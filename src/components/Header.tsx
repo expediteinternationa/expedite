@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useScrollSpy } from "@/lib/use-scroll-spy";
@@ -28,7 +29,9 @@ export default function Header() {
   return (
     <header>
       <div className="wrap nav">
-        <Link className="logo" href="/#home">
+        <Logo href="/#home" />
+
+        {/* <Link className="logo" href="/#home">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
             <rect width="34" height="34" rx="9" fill="#0F766E" />
             <path
@@ -41,7 +44,7 @@ export default function Header() {
           <span>
             Expedite <b>International India</b>
           </span>
-        </Link>
+        </Link> */}
         <nav
           className={open ? "links open" : "links"}
           id="site-links"

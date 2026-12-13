@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 import localFont from "next/font/local";
-import BackToTop from "@/components/BackToTop";
-import ChatWidget from "@/components/ChatWidget";
+//import BackToTop from "@/components/BackToTop";
+//import ChatWidget from "@/components/ChatWidget";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { site } from "@/content/site";
 import { EnquiryProvider } from "@/lib/enquiry-context";
 import "./globals.css";
+// Lazy loading
+const BackToTop = dynamic(() => import("@/components/BackToTop"));
+const ChatWidget = dynamic(() => import("@/components/ChatWidget"));
 
 // Fonts are self-hosted (files in ./fonts), so no request goes to Google when a page loads.
 const inter = localFont({
