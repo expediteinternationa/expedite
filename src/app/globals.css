@@ -31,6 +31,7 @@
   }
 
   .links a {
+    display: inline-block;
     position: relative;
     padding: 6px 2px;
     transition: color 180ms ease;

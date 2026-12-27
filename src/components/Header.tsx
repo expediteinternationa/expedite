@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
@@ -26,7 +27,20 @@ const spyIds = ["home", "services", "contact"] as const;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
+  const pathname = usePathname();
   const active = useScrollSpy(spyIds);
+
+  useEffect(() => {
+    const readHash = () => setHash(window.location.hash.replace("#", ""));
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+
+  useEffect(() => {
+    setHash(window.location.hash.replace("#", ""));
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -36,6 +50,17 @@ export default function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const homeSection = pathname === "/";
+  const hashSection = spyIds.find((id) => id === hash);
+  const selectedSection = homeSection
+    ? hashSection ?? (active || spyIds[0])
+    : undefined;
+
+  const isPathSelected = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header>
@@ -50,7 +75,9 @@ export default function Header() {
           }}
         >
           {links.map((linkItem) => {
-            const selected = linkItem.spyId ? active === linkItem.spyId : false;
+            const selected = linkItem.spyId
+              ? selectedSection === linkItem.spyId
+              : isPathSelected(linkItem.href);
             return (
               <Link
                 key={linkItem.label}
