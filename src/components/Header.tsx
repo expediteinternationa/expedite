@@ -25,12 +25,12 @@ const links: NavLink[] = [
   { label: "Home", href: "/#home", spyId: "home" },
   { label: "Services", href: "/#services", spyId: "services" },
   { label: "Training", href: "/#training", spyId: "training" },
-  { label: "How we work", href: "/#process", spyId: "process" },
-  { label: "FAQ", href: "/#faq", spyId: "faq" },
   { label: "Projects", href: "/projects" },
+  { label: "How We Work", href: "/#process", spyId: "process" },
   { label: "Pages", href: "/pages" },
-  { label: "Contact", href: "/#contact", spyId: "contact" },
   { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/#faq", spyId: "faq" },
+  { label: "Contact", href: "/#contact", spyId: "contact" },
 ];
 
 const spyIds: readonly SectionId[] = ["home", "services", "process", "training", "faq", "contact"];
@@ -123,7 +123,7 @@ export default function Header() {
             className="btn nav-cta"
             onClick={(event) => navigateToSection(event, "contact")}
           >
-            Get a free quote
+            Get a Free Quote
           </Link>
           <ThemeToggle />
         </nav>

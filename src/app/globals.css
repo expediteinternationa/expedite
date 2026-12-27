@@ -636,6 +636,113 @@
   }
 }
 
+/* Keep the content surfaces and their text legible when the global theme is dark. */
+@layer components {
+  :root[data-theme="dark"] {
+    --ui-card-bg: #112321;
+    --ui-card-border: #22403d;
+    --ui-card-border-hover: #34766d;
+    --ui-card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    --ui-card-shadow-hover: 0 16px 30px rgba(0, 0, 0, 0.34);
+    --ui-heading: #eaf4f2;
+    --ui-text: #b8ccc8;
+    --ui-shell-border: #24504b;
+    --ui-shell-shadow: 0 24px 52px -42px rgba(0, 0, 0, 0.7);
+    --inspire-card-bg: #112321;
+    --inspire-card-border: #22403d;
+    --inspire-card-heading: #eaf4f2;
+    --inspire-card-text: #b8ccc8;
+    --inspire-card-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    --inspire-card-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ui-card-bg: #112321;
+      --ui-card-border: #22403d;
+      --ui-card-border-hover: #34766d;
+      --ui-card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      --ui-card-shadow-hover: 0 16px 30px rgba(0, 0, 0, 0.34);
+      --ui-heading: #eaf4f2;
+      --ui-text: #b8ccc8;
+      --ui-shell-border: #24504b;
+      --ui-shell-shadow: 0 24px 52px -42px rgba(0, 0, 0, 0.7);
+      --inspire-card-bg: #112321;
+      --inspire-card-border: #22403d;
+      --inspire-card-heading: #eaf4f2;
+      --inspire-card-text: #b8ccc8;
+      --inspire-card-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      --inspire-card-shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.34);
+    }
+  }
+
+  .head h2,
+  .inspire-marketing .head h2 {
+    color: var(--ui-heading) !important;
+  }
+
+  .head p,
+  .inspire-marketing .head p {
+    color: var(--ui-text) !important;
+  }
+
+  .inspire-brand-grid-five article,
+  .inspire-section-container,
+  .inspire-marketing.inspire-section-container,
+  .contact {
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--teal) 12%, transparent), transparent 56%),
+      color-mix(in srgb, var(--surface) 96%, var(--deep) 4%) !important;
+  }
+
+  .inspire-project-content > span,
+  .inspire-tag-row i,
+  .chip {
+    background: var(--surface) !important;
+    color: var(--muted) !important;
+  }
+
+  .contact input,
+  .contact select,
+  .contact textarea {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  .inspire-marketing-card,
+  .inspire-point-card,
+  .inspire-brand-grid article,
+  .inspire-project-card,
+  .inspire-service-card,
+  .inspire-process-grid article,
+  .inspire-marketing-grid article,
+  .inspire-testimonial-grid blockquote,
+  .faq-card,
+  .card,
+  .svc-panel,
+  .step,
+  .done,
+  .contact form,
+  .contact-info {
+    background: var(--ui-card-bg) !important;
+    border-color: var(--ui-card-border) !important;
+    color: var(--ui-text);
+  }
+
+  .inspire-point-card:hover,
+  .inspire-brand-grid article:hover,
+  .inspire-project-card:hover,
+  .inspire-service-card:hover,
+  .inspire-process-grid article:hover,
+  .inspire-marketing-grid article:hover,
+  .inspire-testimonial-grid blockquote:hover,
+  .faq-card:hover {
+    border-color: var(--ui-card-border-hover) !important;
+    box-shadow: var(--ui-card-shadow-hover) !important;
+  }
+}
+
 @layer base {
   :root {
     --bg: #fbf8f2;
@@ -3814,6 +3921,30 @@
   @media (prefers-reduced-motion: reduce) {
     .inspire-marketing .inspire-marketing-grid .inspire-marketing-icon {
       transition: none;
+    }
+  }
+}
+
+@layer components {
+  :root[data-theme="dark"] .inspire-marketing .head h2,
+  :root[data-theme="dark"] .inspire-brand-zone .head h2 {
+    color: var(--ui-heading) !important;
+  }
+
+  :root[data-theme="dark"] .inspire-marketing .head p,
+  :root[data-theme="dark"] .inspire-brand-zone .head p {
+    color: var(--ui-text) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .inspire-marketing .head h2,
+    :root:not([data-theme="light"]) .inspire-brand-zone .head h2 {
+      color: var(--ui-heading) !important;
+    }
+
+    :root:not([data-theme="light"]) .inspire-marketing .head p,
+    :root:not([data-theme="light"]) .inspire-brand-zone .head p {
+      color: var(--ui-text) !important;
     }
   }
 }
