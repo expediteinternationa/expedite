@@ -56,6 +56,10 @@
     transform: scaleX(1);
   }
 
+  .links a.nav-cta::after {
+    display: none;
+  }
+
   .inspire-home {
     position: relative;
   }
@@ -805,6 +809,10 @@
   .links a:hover,
   .links a.on {
     color: var(--teal);
+  }
+  .links a.nav-cta {
+    padding: 11px 18px;
+    border-radius: 999px;
   }
   .btn {
     display: inline-block;

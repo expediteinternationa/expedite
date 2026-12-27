@@ -16,19 +16,24 @@ import { useScrollSpy } from "@/lib/use-scroll-spy";
 type NavLink = {
   label: string;
   href: string;
-  spyId?: "home" | "services" | "contact";
+  spyId?: SectionId;
 };
+
+type SectionId = "home" | "services" | "process" | "training" | "faq" | "contact";
 
 const links: NavLink[] = [
   { label: "Home", href: "/#home", spyId: "home" },
   { label: "Services", href: "/#services", spyId: "services" },
+  { label: "Training", href: "/#training", spyId: "training" },
+  { label: "How we work", href: "/#process", spyId: "process" },
+  { label: "FAQ", href: "/#faq", spyId: "faq" },
   { label: "Projects", href: "/projects" },
   { label: "Pages", href: "/pages" },
   { label: "Contact", href: "/#contact", spyId: "contact" },
   { label: "Blog", href: "/blog" },
 ];
 
-const spyIds = ["home", "services", "contact"] as const;
+const spyIds: readonly SectionId[] = ["home", "services", "process", "training", "faq", "contact"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -70,7 +75,7 @@ export default function Header() {
 
   const navigateToSection = (
     event: MouseEvent<HTMLAnchorElement>,
-    sectionId: (typeof spyIds)[number],
+    sectionId: SectionId,
   ) => {
     if (pathname !== "/") return;
     event.preventDefault();
@@ -113,6 +118,13 @@ export default function Header() {
               </Link>
             );
           })}
+          <Link
+            href="/#contact"
+            className="btn nav-cta"
+            onClick={(event) => navigateToSection(event, "contact")}
+          >
+            Get a free quote
+          </Link>
           <ThemeToggle />
         </nav>
         <MobileMenu open={open} onToggle={() => setOpen((state) => !state)} />
