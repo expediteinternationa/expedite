@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  type MouseEvent,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -27,20 +32,21 @@ const spyIds = ["home", "services", "contact"] as const;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [hash, setHash] = useState("");
   const pathname = usePathname();
   const active = useScrollSpy(spyIds);
 
-  useEffect(() => {
-    const readHash = () => setHash(window.location.hash.replace("#", ""));
-    readHash();
-    window.addEventListener("hashchange", readHash);
-    return () => window.removeEventListener("hashchange", readHash);
-  }, []);
-
-  useEffect(() => {
-    setHash(window.location.hash.replace("#", ""));
-  }, [pathname]);
+  const hash = useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("hashchange", onStoreChange);
+      window.addEventListener("popstate", onStoreChange);
+      return () => {
+        window.removeEventListener("hashchange", onStoreChange);
+        window.removeEventListener("popstate", onStoreChange);
+      };
+    },
+    () => window.location.hash.replace("#", ""),
+    () => "",
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -60,6 +66,21 @@ export default function Header() {
   const isPathSelected = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const navigateToSection = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: (typeof spyIds)[number],
+  ) => {
+    if (pathname !== "/") return;
+    event.preventDefault();
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    const y = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 96);
+    window.history.replaceState(window.history.state, "", `/#${sectionId}`);
+    window.dispatchEvent(new Event("hashchange"));
+    window.scrollTo({ top: y, behavior: "smooth" });
+    setOpen(false);
   };
 
   return (
@@ -84,6 +105,9 @@ export default function Header() {
                 href={linkItem.href}
                 className={selected ? "on" : undefined}
                 aria-current={selected ? "page" : undefined}
+                onClick={(event) => {
+                  if (linkItem.spyId) navigateToSection(event, linkItem.spyId);
+                }}
               >
                 {linkItem.label}
               </Link>
