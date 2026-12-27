@@ -1,0 +1,304 @@
+.heroScope {
+  position: relative;
+  overflow: visible;
+}
+
+.motionCanvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw - 16px);
+  right: calc(50% - 50vw - 16px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.64;
+}
+
+.motionCanvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.contentLayer {
+  position: relative;
+  z-index: 1;
+}
+
+.heroShellTight {
+  padding-top: 36px;
+  padding-bottom: 6px;
+}
+
+.copyLift {
+  margin-top: -8px;
+}
+
+.visualLift {
+  margin-top: -16px;
+}
+
+.titleReveal {
+  animation: titleReveal 620ms ease both;
+}
+
+.copyReveal {
+  animation: copyReveal 640ms ease 90ms both;
+}
+
+.ctaReveal {
+  animation: fadeUp 640ms ease 160ms both;
+}
+
+.badgesReveal {
+  animation: fadeUp 640ms ease 230ms both;
+}
+
+.badgesReveal span {
+  animation: badgeStagger 520ms ease both;
+}
+
+.badgesReveal span:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.badgesReveal span:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.heroButtons a {
+  transform-style: preserve-3d;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.heroButtons a:hover {
+  transform: translateY(-2px);
+}
+
+.heroButtons a:active {
+  transform: translateY(0);
+}
+
+.visualFloat {
+  animation: heroVisualFloat 6.8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.heroScope :global(.nvt3d-scene) {
+  overflow: hidden;
+  padding: 2px 14px 26px;
+}
+
+.heroScope :global(.nvt3d-card) {
+  z-index: 3;
+}
+
+.heroScope :global(.nvt3d-topline) {
+  color: #0e5f58;
+  border: 1px solid rgba(148, 237, 228, 0.38);
+  background: linear-gradient(180deg, rgba(220, 253, 247, 0.95), rgba(207, 250, 254, 0.88));
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0 2px 10px;
+  box-shadow: 0 10px 24px -20px rgba(8, 63, 74, 0.5);
+}
+
+.heroScope :global(.nvt3d-topline span) {
+  color: #0f766e;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.heroScope :global(.nvt3d-topline strong) {
+  color: #0f5a54;
+  font-weight: 700;
+  background: rgba(236, 254, 255, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.55);
+  box-shadow: 0 8px 16px -12px rgba(13, 148, 136, 0.6);
+}
+
+.heroScope :global(.nvt3d-float) {
+  z-index: 5;
+  max-width: calc(100% - 24px);
+}
+
+.heroScope :global(.nvt3d-float-a) {
+  right: 14px;
+  top: 72px;
+  bottom: auto;
+}
+
+.heroScope :global(.nvt3d-float-b) {
+  left: 16px;
+  bottom: 8px;
+}
+
+.heroScope :global(.nvt3d-side) {
+  display: grid;
+  gap: 8px;
+  align-content: end;
+}
+
+.heroScope :global(.nvt3d-side .nvt3d-float-a),
+.heroScope :global(.nvt3d-float-inline) {
+  position: static;
+  width: 100%;
+  max-width: 154px;
+  justify-content: center;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+.heroScope :global(.nvt3d-orb),
+.heroScope :global(.nvt3d-glow) {
+  z-index: 1;
+}
+
+.visualFloat :global(.nvt3d-card) {
+  animation: dashboardFloat 7.6s ease-in-out infinite;
+  transition: box-shadow 260ms ease;
+}
+
+.visualFloat :global(.nvt3d-float) {
+  animation: badgeFloat 5.2s ease-in-out infinite;
+}
+
+.visualFloat :global(.nvt3d-float-b) {
+  animation-delay: -2.3s;
+}
+
+.visualFloat :global(.nvt3d-bars i) {
+  transform-origin: bottom;
+  animation: barGrow 900ms ease both;
+}
+
+.visualFloat :global(.nvt3d-bars i:nth-child(2)) { animation-delay: 70ms; }
+.visualFloat :global(.nvt3d-bars i:nth-child(3)) { animation-delay: 120ms; }
+.visualFloat :global(.nvt3d-bars i:nth-child(4)) { animation-delay: 170ms; }
+.visualFloat :global(.nvt3d-bars i:nth-child(5)) { animation-delay: 220ms; }
+.visualFloat :global(.nvt3d-bars i:nth-child(6)) { animation-delay: 270ms; }
+
+@keyframes titleReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes copyReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes badgeStagger {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heroVisualFloat {
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes dashboardFloat {
+  50% { transform: rotateY(-5deg) rotateX(3deg) translateY(-5px); }
+}
+
+@keyframes badgeFloat {
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes barGrow {
+  from { transform: scaleY(0.55); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@media (max-width: 1040px) {
+  .heroShellTight {
+    padding-top: 30px;
+    padding-bottom: 6px;
+  }
+
+  .copyLift,
+  .visualLift {
+    margin-top: 0;
+  }
+
+  .motionCanvas {
+    opacity: 0.62;
+  }
+
+  .visualFloat {
+    animation-duration: 8.2s;
+  }
+}
+
+@media (max-width: 720px) {
+  .heroShellTight {
+    padding-top: 24px;
+    padding-bottom: 4px;
+  }
+
+  .motionCanvas {
+    opacity: 0.42;
+  }
+
+  .heroScope :global(.nvt3d-scene) {
+    padding: 2px 8px 16px;
+  }
+
+  .heroScope :global(.nvt3d-float) {
+    max-width: calc(100% - 16px);
+  }
+
+  .heroScope :global(.nvt3d-float-a) {
+    right: 8px;
+    top: 66px;
+    bottom: auto;
+  }
+
+  .heroScope :global(.nvt3d-side .nvt3d-float-a),
+  .heroScope :global(.nvt3d-float-inline) {
+    max-width: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .heroScope :global(.nvt3d-float-b) {
+    left: 10px;
+    bottom: 8px;
+  }
+
+  .visualFloat,
+  .visualFloat :global(.nvt3d-card),
+  .visualFloat :global(.nvt3d-float) {
+    animation-duration: 9s;
+  }
+
+  .heroButtons a:hover,
+  .heroButtons a:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleReveal,
+  .copyReveal,
+  .ctaReveal,
+  .badgesReveal,
+  .badgesReveal span,
+  .visualFloat,
+  .visualFloat :global(.nvt3d-card),
+  .visualFloat :global(.nvt3d-float),
+  .visualFloat :global(.nvt3d-bars i) {
+    animation: none !important;
+  }
+
+  .heroButtons a {
+    transition: none !important;
+  }
+}
+
