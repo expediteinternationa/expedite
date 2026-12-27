@@ -117,18 +117,6 @@ export default function Home() {
 
       <TechChips />
 
-      <AnimatedSectionContainer as="section" className="inspire-brand-zone inspire-fade-up" aria-labelledby="brands-heading">
-        <div className="head">
-          <h2 id="brands-heading">Brands we’ve built for</h2>
-          <p>Selected collaborations delivered across multiple digital verticals.</p>
-        </div>
-        <div className="inspire-brand-grid inspire-brand-grid-five">
-          {brandList.map((brand) => (
-            <FeatureCard key={brand.name} className="inspire-fade-up" title={brand.name} description={brand.focus} />
-          ))}
-        </div>
-      </AnimatedSectionContainer>
-
       <AnimatedSectionContainer as="section" id="services" className="inspire-services" aria-labelledby="services-heading">
         <div className="head">
           <h2 id="services-heading">Services designed for business outcomes</h2>
@@ -155,24 +143,6 @@ export default function Home() {
         </div>
       </AnimatedSectionContainer>
 
-      <InspiredPortfolio />
-
-      <AnimatedSectionContainer as="section" id="process" className="inspire-process" aria-labelledby="process-heading">
-        <div className="head">
-          <h2 id="process-heading">How we work</h2>
-          <p>Simple phases, clear ownership and measurable delivery milestones.</p>
-        </div>
-        <div className="inspire-process-grid">
-          {processSteps.map((step, index) => (
-            <ThreeDCard key={step.title} as="article" className="inspire-point-card inspire-fade-up">
-              <span>0{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </ThreeDCard>
-          ))}
-        </div>
-      </AnimatedSectionContainer>
-
       <AnimatedSectionContainer as="section" id="marketing" className="inspire-marketing" aria-labelledby="marketing-heading">
         <div className="head">
           <h2 id="marketing-heading">SEO and performance marketing built-in</h2>
@@ -194,6 +164,36 @@ export default function Home() {
               />
             );
           })}
+        </div>
+      </AnimatedSectionContainer>
+
+      <InspiredPortfolio />
+
+      <AnimatedSectionContainer as="section" id="process" className="inspire-process" aria-labelledby="process-heading">
+        <div className="head">
+          <h2 id="process-heading">How we work</h2>
+          <p>Simple phases, clear ownership and measurable delivery milestones.</p>
+        </div>
+        <div className="inspire-process-grid">
+          {processSteps.map((step, index) => (
+            <ThreeDCard key={step.title} as="article" className="inspire-point-card inspire-fade-up">
+              <span>0{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </ThreeDCard>
+          ))}
+        </div>
+      </AnimatedSectionContainer>
+
+      <AnimatedSectionContainer as="section" className="inspire-brand-zone inspire-fade-up" aria-labelledby="brands-heading">
+        <div className="head">
+          <h2 id="brands-heading">Brands we’ve built for</h2>
+          <p>Selected collaborations delivered across multiple digital verticals.</p>
+        </div>
+        <div className="inspire-brand-grid inspire-brand-grid-five">
+          {brandList.map((brand) => (
+            <FeatureCard key={brand.name} className="inspire-fade-up" title={brand.name} description={brand.focus} />
+          ))}
         </div>
       </AnimatedSectionContainer>
 
