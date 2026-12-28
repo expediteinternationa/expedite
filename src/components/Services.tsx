@@ -28,8 +28,7 @@ export default function Services() {
               <Image src={serviceMedia[index]} alt={service.name} fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 90vw, 58vw" />
             </div>
             <div className="service-copy">
-              <p className="eyebrow">{service.name}</p>
-              <h3>{service.title}</h3>
+              <h3>{service.name}</h3>
               <p>{service.description}</p>
               <ul>{service.points.map((point) => <li key={point}>{point}</li>)}</ul>
               <a className="text-link" href="#contact">Talk to us about this <span aria-hidden="true">↗</span></a>

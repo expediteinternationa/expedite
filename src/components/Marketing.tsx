@@ -21,7 +21,7 @@ export default function Marketing() {
             <article className="marketing-item" key={item.title}>
               <span className="marketing-symbol" aria-hidden="true">{symbols[index]}</span>
               <div><h3>{item.title}</h3><p>{item.description}</p></div>
-              <PrefillLink className="text-link" service="Digital Marketing" message={`I would like to know about ${item.title}.`} ariaLabel={`Ask about ${item.title}`}>↗</PrefillLink>
+              <PrefillLink className="text-link" service="Digital Marketing" message={`I would like to know about ${item.title}.`} ariaLabel="Ask about marketing">Ask about marketing <span aria-hidden="true">↗</span></PrefillLink>
             </article>
           ))}
         </div>
