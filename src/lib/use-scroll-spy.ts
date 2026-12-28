@@ -12,9 +12,10 @@ export function useScrollSpy(ids: readonly string[]): string {
       .filter((el): el is HTMLElement => !!el);
     if (sections.length === 0) return;
     function onScroll() {
-      const y = window.scrollY + 120;
       let current = "";
-      for (const s of sections) if (s.offsetTop <= y) current = s.id;
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= 120) current = s.id;
+      }
       setActive(current);
     }
     const frame = requestAnimationFrame(onScroll);
