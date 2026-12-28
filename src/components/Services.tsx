@@ -1,64 +1,42 @@
-"use client";
-
-import { useState } from "react";
-import PrefillLink from "@/components/PrefillLink";
+import Image from "next/image";
+import AnimatedSectionContainer from "@/components/AnimatedSectionContainer";
 import { services } from "@/content/services";
-import { tabKeys } from "@/lib/tabs";
+
+const serviceMedia = [
+  "/images/phase2/service-web.jpg",
+  "/images/phase2/service-mobile.jpg",
+  "/images/phase2/service-software.jpg",
+  "/images/phase2/service-support.jpg",
+  "/images/phase2/service-marketing.jpg",
+  "/images/phase2/service-3d.jpg",
+];
 
 export default function Services() {
-  const [index, setIndex] = useState(0);
-  const s = services[index];
-
   return (
-    <section id="services">
-      <div className="head">
-        <h2>What we build for you</h2>
-        <p>
-          Tell us your idea. We take it from design to launch. Choose a service to see what is
-          included.
-        </p>
-      </div>
-      <div className="svc">
-        <div className="svc-list" role="tablist" aria-label="Services" aria-orientation="vertical">
-          {services.map((x, i) => (
-            <button
-              key={x.name}
-              type="button"
-              role="tab"
-              id={`svc-tab-${i}`}
-              aria-selected={index === i}
-              aria-controls="svc-panel"
-              tabIndex={index === i ? 0 : -1}
-              onClick={() => setIndex(i)}
-              onKeyDown={(e) => tabKeys(e, i, services.length, setIndex, "svc")}
-            >
-              {x.name}
-            </button>
-          ))}
-        </div>
-        <div
-          className="svc-panel"
-          id="svc-panel"
-          role="tabpanel"
-          aria-labelledby={`svc-tab-${index}`}
-          aria-live="polite"
-        >
-          <h3>{s.title}</h3>
-          <p>{s.description}</p>
-          <ul>
-            {s.points.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-          <PrefillLink
-            className="btn"
-            service={s.name}
-            message={`I would like a quote for ${s.name}.`}
-          >
-            Get a quote for this
-          </PrefillLink>
+    <AnimatedSectionContainer as="section" id="services" className="services-editorial" aria-labelledby="services-heading">
+      <div className="section-intro split-intro">
+        <p className="eyebrow">What we do</p>
+        <div>
+          <h2 id="services-heading">Services designed for business outcomes</h2>
+          <p>Product, design, engineering and marketing under one roof, aligned to conversion and growth.</p>
         </div>
       </div>
-    </section>
+      <div className="service-list">
+        {services.map((service, index) => (
+          <article className={`service-row reveal ${index % 2 ? "reverse" : ""}`} key={service.name}>
+            <div className="service-image-wrap">
+              <Image src={serviceMedia[index]} alt={service.name} fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 90vw, 58vw" />
+            </div>
+            <div className="service-copy">
+              <p className="eyebrow">{service.name}</p>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <ul>{service.points.map((point) => <li key={point}>{point}</li>)}</ul>
+              <a className="text-link" href="#contact">Talk to us about this <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </AnimatedSectionContainer>
   );
 }

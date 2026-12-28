@@ -9,16 +9,18 @@ export default function PrefillLink({
   service,
   message,
   className,
+  ariaLabel,
   children,
 }: {
   service?: string;
   message?: string;
   className?: string;
+  ariaLabel?: string;
   children: ReactNode;
 }) {
   const { setPrefill } = useEnquiry();
   return (
-    <Link href="/#contact" className={className} onClick={() => setPrefill({ service, message })}>
+    <Link href="/#contact" className={className} aria-label={ariaLabel} onClick={() => setPrefill({ service, message })}>
       {children}
     </Link>
   );
