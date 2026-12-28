@@ -69,14 +69,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF8F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1514" },
-  ],
+  themeColor: "#eff8f3",
 };
-
-// Runs before the page paints so a saved theme never flashes the wrong colours.
-const themeInit = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const organization = {
   // "@context": "https://schema.org",
@@ -115,7 +109,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}

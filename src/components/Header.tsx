@@ -10,7 +10,6 @@ import {
 } from "react";
 import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useScrollSpy } from "@/lib/use-scroll-spy";
 
 type NavLink = {
@@ -125,7 +124,6 @@ export default function Header() {
           >
             Get a Free Quote
           </Link>
-          <ThemeToggle />
         </nav>
         <MobileMenu open={open} onToggle={() => setOpen((state) => !state)} />
       </div>

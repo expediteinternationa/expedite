@@ -85,10 +85,11 @@ export default function Home() {
 
       <TechChips />
 
-      <Services />
-      <Marketing />
-      <InspiredPortfolio />
-      <Process />
+      <div className="homepage-dark-flow">
+        <Services />
+        <Marketing />
+        <InspiredPortfolio />
+        <Process />
 
       <AnimatedSectionContainer as="section" className="brand-zone" aria-labelledby="brands-heading">
         <div className="section-intro split-intro"><p className="eyebrow">Selected collaborations</p><div><h2 id="brands-heading">Brands we’ve built for</h2><p>Selected collaborations delivered across multiple digital verticals.</p></div></div>
@@ -102,10 +103,11 @@ export default function Home() {
         </div></div>
       </AnimatedSectionContainer>
 
-      <Training />
-      <CareerBand />
-      <Faq />
-      <ContactForm />
+        <Training />
+        <CareerBand />
+        <Faq />
+        <ContactForm />
+      </div>
 
       <script
         type="application/ld+json"
