@@ -107,9 +107,9 @@ export default function HeroMotionBackground() {
           const x = baseX + pointerX * depth * 14;
           const y = baseY + waveOffset + pointerY * depth * 10;
           const radius = 0.9 + depth * 1.4;
-          const alpha = clamp(0.45 + depth * 0.45, 0.45, 0.9);
+          const alpha = clamp(0.06 + depth * 0.16, 0.06, 0.24);
 
-          context.fillStyle = `rgba(7, 89, 82, ${alpha})`;
+          context.fillStyle = `rgba(15, 118, 110, ${alpha})`;
           context.beginPath();
           context.arc(x, y, radius, 0, Math.PI * 2);
           context.fill();
