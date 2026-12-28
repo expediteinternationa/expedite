@@ -683,6 +683,22 @@ body:has(.homepage-dark-flow) footer .copy { border-top-color: rgba(15,75,65,.18
 .editorial-home .training-row { padding: 10px 0; }
 .editorial-home .band { gap: 3vw; margin-bottom: 32px; padding: 24px 4vw; }
 .editorial-home #contact { padding-top: 34px; padding-bottom: 34px; }
+@media (min-width: 901px) {
+  .editorial-home #contact > .wrap {
+    width: min(1320px, 82vw);
+  }
+  .editorial-home .contact {
+    width: 100%;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    gap: clamp(28px, 3vw, 40px);
+  }
+  .editorial-home .contact h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); }
+  .editorial-home .contact form { gap: 14px; padding: 20px; }
+  .editorial-home .field input,
+  .editorial-home .field select,
+  .editorial-home .field textarea { min-height: 46px; }
+  .editorial-home .field textarea { min-height: 112px; }
+}
 body:has(.editorial-home) footer { padding-top: 24px; padding-bottom: 16px; }
 body:has(.editorial-home) footer .copy { margin-top: 20px; }
 
