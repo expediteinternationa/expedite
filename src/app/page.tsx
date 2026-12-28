@@ -1,4 +1,5 @@
 ﻿import AnimatedSectionContainer from "@/components/AnimatedSectionContainer";
+import BrandMarquee from "@/components/BrandMarquee";
 import CareerBand from "@/components/CareerBand";
 import ContactForm from "@/components/ContactForm";
 import Faq from "@/components/Faq";
@@ -91,11 +92,7 @@ export default function Home() {
 
       <AnimatedSectionContainer as="section" className="brand-zone" aria-labelledby="brands-heading">
         <div className="section-intro split-intro"><p className="eyebrow">Selected collaborations</p><div><h2 id="brands-heading">Brands we’ve built for</h2><p>Selected collaborations delivered across multiple digital verticals.</p></div></div>
-        <div className="brand-list">
-          {brandList.map((brand) => (
-            <div className="brand-row reveal" key={brand.name}><strong>{brand.name}</strong><span>{brand.focus}</span><span className="row-arrow" aria-hidden="true">↗</span></div>
-          ))}
-        </div>
+        <BrandMarquee brands={brandList} />
       </AnimatedSectionContainer>
 
       <AnimatedSectionContainer as="section" className="testimonials" aria-labelledby="testimonials-heading">
