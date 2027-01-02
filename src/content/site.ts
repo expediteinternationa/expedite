@@ -3,7 +3,7 @@ export const site = {
   name: "Expedite International India",
   domain: "expediteintl.in",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.expediteintl.in",
-  email: "expintin26@gmail.com",
+  email: "expediteinternationa@gmail.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919432200828",
   whatsappDisplay: "+91 94322 00828",
   hours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",

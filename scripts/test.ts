@@ -1,6 +1,9 @@
 /* Run with: npm test. Checks the chatbot answers and the form validation rules. */
 import { findAnswer } from "../src/lib/chat-engine";
 import { validateEnquiry } from "../src/lib/validation";
+import { enquiryOptions } from "../src/content/services";
+import { parseEnquiry } from "../functions/lib/enquiry";
+import { buildEmail } from "../functions/lib/mail";
 
 let failed = 0;
 function check(name: string, ok: boolean, detail = "") {
@@ -73,7 +76,7 @@ const good = {
   name: "Asha",
   countryCode: "+91",
   phone: "98765 43210",
-  email: "asha@example.com",
+  email: "asha@example.net",
   interest: "Website Development",
   message: "I need a website for my shop.",
   hp: "",
@@ -107,8 +110,53 @@ check(
   !validateEnquiry({ ...good, countryCode: "+44", phone: "207" }).ok,
 );
 
+const mailPayload = {
+  name: "Asha",
+  email: "asha@example.net",
+  phone: "+919876543210",
+  interest: "Website Development",
+  message: "I need a website for my shop.",
+  hp: "",
+};
+
+check("mail: valid enquiry parses", parseEnquiry(mailPayload, enquiryOptions).ok);
+check(
+  "mail: honeypot is rejected",
+  !parseEnquiry({ ...mailPayload, hp: "bot" }, enquiryOptions).ok,
+);
+check(
+  "mail: short message is rejected",
+  !parseEnquiry({ ...mailPayload, message: "hi" }, enquiryOptions).ok,
+);
+check(
+  "mail: unknown interest is rejected",
+  !parseEnquiry({ ...mailPayload, interest: "Something else" }, enquiryOptions).ok,
+);
+check(
+  "mail: malformed email is rejected",
+  !parseEnquiry({ ...mailPayload, email: "not-an-email" }, enquiryOptions).ok,
+);
+
+const mail = buildEmail(
+  {
+    name: "Asha",
+    email: "asha@example.net",
+    phone: "+919876543210",
+    interest: "Website Development",
+    message: "I need a website for my shop.",
+  },
+  "from@example.com",
+  ["to@example.com"],
+);
+const [mailHeaders = "", mailBody = ""] = mail.split("\r\n\r\n");
+const plainBody = Buffer.from(mailBody.replace(/\r\n/g, ""), "base64").toString();
+check("mail: headers and body are separated", Boolean(mailHeaders && mailBody));
+check("mail: body is base64 encoded", plainBody.includes("I need a website for my shop."));
+check("mail: reply-to is the sender", mailHeaders.includes("Reply-To: asha@example.net"));
+check("mail: subject is present", mailHeaders.includes("Subject: Enquiry: Website Development"));
+
 if (failed) {
   console.error(`\n${failed} check(s) failed`);
   process.exit(1);
 }
-console.log(`All ${chatCases.length + 11} checks passed`);
+console.log(`All ${chatCases.length + 20} checks passed`);

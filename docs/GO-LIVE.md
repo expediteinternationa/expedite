@@ -29,12 +29,12 @@ Pick **one**. Check the current free limit on its pricing page before choosing.
 
 **Option A: Formspree**
 
-1. Sign up at formspree.io, create a form, set the email to `expintin26@gmail.com`.
+1. Sign up at formspree.io, create a form, set the email to `expediteinternationa@gmail.com`.
 2. Copy the form URL, like `https://formspree.io/f/abcd1234`.
 
 **Option B: Web3Forms**
 
-1. Go to web3forms.com, enter `expintin26@gmail.com`, and copy the **access key** they email you.
+1. Go to web3forms.com, enter `expediteinternationa@gmail.com`, and copy the **access key** they email you.
 2. Endpoint is `https://api.web3forms.com/submit`.
 
 You will paste these values into Cloudflare in step 3 as **environment variables**:
@@ -45,6 +45,34 @@ You will paste these values into Cloudflare in step 3 as **environment variables
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | leave empty  | the access key                     |
 
 These values are visible in the browser by design. Do not put real secrets in any `NEXT_PUBLIC_*` variable.
+
+---
+
+## 2b. Send enquiries through Gmail SMTP (recommended)
+
+The contact form has a Cloudflare Pages Function at `/api/enquiry` that sends mail with SMTP. Use this instead of a form service if you want enquiries delivered straight from your Gmail account.
+
+1. In Gmail, turn on **2-Step Verification**, then open **App passwords** and create an app password for this site. Copy the 16-character password (spaces are ignored by the function).
+2. Cloudflare dashboard > **Workers & Pages** > your `expedite-intel` project > **Settings** > **Environment variables** (or **Secrets**). Add these for **Production** and **Preview**:
+
+   | Variable        | Value                            |
+   | --------------- | -------------------------------- |
+   | `SMTP_HOST`     | `smtp.gmail.com`                 |
+   | `SMTP_PORT`     | `587`                            |
+   | `SMTP_USER`     | `expintin26@gmail.com`           |
+   | `SMTP_PASSWORD` | the Gmail app password           |
+   | `SMTP_FROM`     | `expintin26@gmail.com`           |
+   | `SMTP_USE_SSL`  | `false`                          |
+   | `SMTP_STARTTLS` | `true`                           |
+   | `MAIL_TO`       | `expediteinternationa@gmail.com` |
+
+   Mark them as secrets so they are not exposed. `SMTP_FROM` must be the signed-in Gmail account or a verified alias; Gmail otherwise rejects the mail.
+
+3. Add the public endpoint as an ordinary environment variable: `NEXT_PUBLIC_ENQUIRY_ENDPOINT` = `/api/enquiry`.
+4. Redeploy the Pages project.
+5. Send a test enquiry from the live site and check `MAIL_TO`. If it fails, the function logs the SMTP error in the Pages logs; check the app password, the sender address, and that the port/STARTTLS settings match the table. If port 587/STARTTLS is blocked, use `SMTP_PORT=465`, `SMTP_USE_SSL=true`, and `SMTP_STARTTLS=false`.
+
+Keep the form service in step 2 only if you are not using the SMTP endpoint. When `NEXT_PUBLIC_ENQUIRY_ENDPOINT` is set, the form uses SMTP and does not use the form service.
 
 ---
 
@@ -64,10 +92,11 @@ These values are visible in the browser by design. Do not put real secrets in an
    - `NODE_VERSION` = `22`
    - `NEXT_PUBLIC_SITE_URL` = `https://www.expediteintl.in`
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` = `919432200828`
-   - `NEXT_PUBLIC_FORM_ENDPOINT` and `NEXT_PUBLIC_WEB3FORMS_KEY` from step 2
+   - `NEXT_PUBLIC_FORM_ENDPOINT` and `NEXT_PUBLIC_WEB3FORMS_KEY` from step 2 (optional fallback)
+   - `NEXT_PUBLIC_ENQUIRY_ENDPOINT` = `/api/enquiry`
 5. **Save and deploy.** You get a test address like `expedite-intel.pages.dev`. Open it and check:
    - Home page, dark mode toggle, the chat button, `/privacy/`, `/terms/`.
-   - Send a test enquiry. It must arrive in `expintin26@gmail.com`.
+   - Send a test enquiry. It must arrive in `expediteinternationa@gmail.com`.
 
 Fix anything on the test address first. The real domain is not involved yet.
 

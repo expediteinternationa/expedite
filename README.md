@@ -2,7 +2,7 @@
 
 Company website for **Expedite International India** (`www.expediteintl.in`).
 
-- **Stack:** Next.js (App Router) + TypeScript + Tailwind CSS, built as a **static export** (plain HTML, CSS and JavaScript, no server).
+- **Stack:** Next.js (App Router) + TypeScript + Tailwind CSS, built as a **static export** (plain HTML, CSS and JavaScript). A Cloudflare Pages Function sends enquiry emails; the rest runs without a server.
 - **Live hosting:** Cloudflare Pages, free plan. See `docs/GO-LIVE.md`.
 - **Docker:** the image serves the static files with unprivileged nginx. CI builds and tests it; it is not deployed anywhere yet.
 - **Plan and content:** `docs/expedite-website-development-plan-v3.md`, `docs/expedite-section3-content-draft.md`.
@@ -68,11 +68,13 @@ Text lives in `src/content/`, not inside components.
 
 ## Environment variables
 
-Only `NEXT_PUBLIC_*` variables exist and they are public (visible in the browser). **Never put secrets here.** See `.env.example`. The contact form needs `NEXT_PUBLIC_FORM_ENDPOINT` (and for Web3Forms also `NEXT_PUBLIC_WEB3FORMS_KEY`). Without it, the form opens the visitor's email app instead.
+`NEXT_PUBLIC_*` values are public and bundled into the browser. Never put secrets there. See `.env.example`.
+
+The contact form sends through a Cloudflare Pages Function (`functions/api/enquiry.ts`) using Gmail SMTP. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_USE_SSL`, `SMTP_STARTTLS` and `MAIL_TO` as Cloudflare Pages secrets (never commit them), and set `NEXT_PUBLIC_ENQUIRY_ENDPOINT=/api/enquiry` as a public variable. `SMTP_PASSWORD` must be a Gmail app password, not the account password. Without `NEXT_PUBLIC_ENQUIRY_ENDPOINT`, the form opens the visitor's email app; Formspree/Web3Forms via `NEXT_PUBLIC_FORM_ENDPOINT` remain an alternative.
 
 ## Static-export rules
 
-No API routes, no server actions, no server-side rendering, and images are not optimised on the server (`images.unoptimized`). Anything that needs a server (admin page, AI chatbot, WhatsApp API) is Phase 2.
+The site is a static export (`images.unoptimized`, no server rendering). The only server code is the Cloudflare Pages Function for enquiries; the Docker/nginx image is static and has no function, so it uses the mailto fallback. Admin pages, an AI chatbot and the WhatsApp API are Phase 2.
 
 ## Notes
 

@@ -11,12 +11,19 @@ import {
   validateEnquiry,
   type EnquiryErrors,
   type EnquiryInput,
+  type ValidEnquiry,
 } from "@/lib/validation";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+const smtpEndpoint = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "";
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+function openMailto(value: ValidEnquiry, subject: string): void {
+  const body = `${value.message}\n\nName: ${value.name}\nEmail: ${value.email}\nMobile: ${value.phone}`;
+  window.location.href = mailtoLink(subject, body);
+}
 
 const empty: EnquiryInput = {
   name: "",
@@ -88,10 +95,51 @@ export default function ContactForm() {
     const { value } = result;
     const subject = `Enquiry: ${value.interest}`;
 
-    // No form service connected yet: open the visitor's email app instead
-    if (!endpoint) {
-      const body = `${value.message}\n\nName: ${value.name}\nEmail: ${value.email}\nMobile: ${value.phone}`;
-      window.location.href = mailtoLink(subject, body);
+    if (smtpEndpoint) {
+      setStatus("sending");
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(smtpEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: value.name,
+            email: value.email,
+            phone: value.phone,
+            interest: value.interest,
+            message: value.message,
+            hp: values.hp,
+            source: "website",
+          }),
+          signal: controller.signal,
+        });
+        if (res.status === 404 || res.status === 503) {
+          openMailto(value, subject);
+          setStatus("mailto");
+          return;
+        }
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        log("info", "enquiry_sent", { interest: value.interest });
+        setStatus("sent");
+        setValues(empty);
+        return;
+      } catch (err) {
+        log("error", "enquiry_failed", {
+          reason: err instanceof Error ? err.message : "unknown",
+        });
+        setStatus("error");
+        return;
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+
+    if (!formEndpoint) {
+      openMailto(value, subject);
       setStatus("mailto");
       return;
     }
@@ -100,7 +148,7 @@ export default function ContactForm() {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(formEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
