@@ -93,7 +93,7 @@ Keep the form service in step 2 only if you are not using the SMTP endpoint. Whe
    - `NEXT_PUBLIC_SITE_URL` = `https://www.expediteintl.in`
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` = `919432200828`
    - `NEXT_PUBLIC_FORM_ENDPOINT` and `NEXT_PUBLIC_WEB3FORMS_KEY` from step 2 (optional fallback)
-   - `NEXT_PUBLIC_ENQUIRY_ENDPOINT` = `/api/enquiry`
+   - `NEXT_PUBLIC_ENQUIRY_ENDPOINT` = `/api/enquiry` (optional; the form defaults to this)
 5. **Save and deploy.** You get a test address like `expedite-intel.pages.dev`. Open it and check:
    - Home page, dark mode toggle, the chat button, `/privacy/`, `/terms/`.
    - Send a test enquiry. It must arrive in `expediteinternationa@gmail.com`.

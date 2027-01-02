@@ -70,7 +70,7 @@ Text lives in `src/content/`, not inside components.
 
 `NEXT_PUBLIC_*` values are public and bundled into the browser. Never put secrets there. See `.env.example`.
 
-The contact form sends through a Cloudflare Pages Function (`functions/api/enquiry.ts`) using Gmail SMTP. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_USE_SSL`, `SMTP_STARTTLS` and `MAIL_TO` as Cloudflare Pages secrets (never commit them), and set `NEXT_PUBLIC_ENQUIRY_ENDPOINT=/api/enquiry` as a public variable. `SMTP_PASSWORD` must be a Gmail app password, not the account password. Without `NEXT_PUBLIC_ENQUIRY_ENDPOINT`, the form opens the visitor's email app; Formspree/Web3Forms via `NEXT_PUBLIC_FORM_ENDPOINT` remain an alternative.
+The contact form sends through a Cloudflare Pages Function (`functions/api/enquiry.ts`) using Gmail SMTP. The client calls `/api/enquiry` by default, so no variable is required; set `NEXT_PUBLIC_ENQUIRY_ENDPOINT` only to override it. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_USE_SSL`, `SMTP_STARTTLS` and `MAIL_TO` as Cloudflare Pages secrets (never commit them). `SMTP_PASSWORD` must be a Gmail app password, not the account password. Without a working function, the form opens the visitor's email app; Formspree/Web3Forms via `NEXT_PUBLIC_FORM_ENDPOINT` remain an alternative.
 
 ## Static-export rules
 

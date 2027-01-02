@@ -17,7 +17,10 @@ import {
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
-const smtpEndpoint = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "";
+const smtpEndpoint =
+  process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT === undefined
+    ? "/api/enquiry"
+    : process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT.trim();
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 
 function openMailto(value: ValidEnquiry, subject: string): void {
